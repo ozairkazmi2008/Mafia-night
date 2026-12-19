@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-obsidian: #0c0c0f;
+  --color-graphite: #15161b;
+  --color-slate-panel: #1b1d24;
+  --color-gold: #c9a255;
+  --color-gold-bright: #e0be76;
+  --color-bronze: #8e6f3a;
+  --color-ivory: #f3efe6;
+  --color-mist: #a6a29a;
+  --color-burgundy: #7c2635;
+  --color-burgundy-bright: #a8394c;
+  --color-emerald-deep: #1d4d3e;
+  --color-emerald-bright: #2e7d63;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #0c0c0f;
+    color: #f3efe6;
+    font-family: var(--font-sans);
+    overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars for dark luxury drawers */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(12, 12, 15, 0.4);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 162, 85, 0.35);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 162, 85, 0.6);
+}

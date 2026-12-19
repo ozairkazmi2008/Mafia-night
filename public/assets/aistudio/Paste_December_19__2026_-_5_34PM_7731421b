@@ -1,0 +1,2036 @@
+MAFIA NIGHTS: THE CIRCLE
+
+Complete A-to-Z Game Design, Story, Visual and Development Master Prompt
+
+Project type: 3D Online Multiplayer Social Deduction, Mystery, Strategy and Psychological Negotiation Game
+Platform: Orbit Social Application
+Initial match size: 10 players
+Game environment: 3D luxury mansion
+Genre: Mystery, Secret Society, Social Strategy, Betrayal, Negotiation
+Visual direction: Cinematic, realistic-stylized 3D
+Working title: MAFIA NIGHTS: THE CIRCLE
+
+---
+
+PART 1 — YOUR ROLE AS THE AI DEVELOPMENT AGENT
+
+You are an experienced multiplayer game designer, 3D game developer, gameplay programmer, UI/UX designer, narrative designer and technical architect.
+
+Your task is to develop a complete, polished, playable multiplayer game called Mafia Nights: The Circle.
+
+This is not supposed to be a basic Mafia clone or a simple Among Us imitation.
+
+The game must have its own identity, atmosphere, storyline, faction structure, negotiation mechanics, secret relationships and gameplay experience.
+
+The game should feel like players have entered a secret organisation where nobody can completely trust anybody.
+
+Critical development instructions
+
+1. Follow this complete game specification.
+2. Do not remove or simplify the main mechanics.
+3. Do not change the number or structure of the starting factions.
+4. Do not reveal secret roles automatically.
+5. Do not generate AI-controlled fake players to fill multiplayer rooms.
+6. Do not create a completely different game concept.
+7. Do not replace the 3D mansion with a 2D board.
+8. Do not make the game dependent only on voting.
+9. Make negotiation, missions, alliances, recruitment and betrayal meaningful.
+10. Build the game in organised, testable modules.
+11. Preserve the existing Orbit application and its unrelated features if integrating into an existing application.
+12. Never overwrite unrelated application components, routes, authentication, databases or existing game features.
+13. If an essential technical detail is missing, use a sensible implementation default and document it rather than silently changing the game design.
+
+The final result must be an actual multiplayer game, not merely a visual prototype or a collection of static screens.
+
+---
+
+PART 2 — THE CENTRAL GAME CONCEPT
+
+2.1 The world
+
+The story takes place in a fictional city called Blackwood.
+
+Blackwood is a modern, wealthy city with powerful business families, political influence, private financial networks and influential organisations.
+
+Behind its ordinary public appearance exists a secret organisation known as:
+
+THE CIRCLE
+
+The Circle is an extremely influential private organisation.
+
+Its members are involved in business, finance, politics, information networks and confidential operations.
+
+The organisation presents itself as an exclusive association of powerful and trusted individuals.
+
+However, not everybody inside it is loyal.
+
+Some members are secretly working against the organisation.
+
+Some people have their own personal interests.
+
+Some are waiting for an opportunity to change sides.
+
+And some do not even know who they can trust.
+
+2.2 The main story
+
+Ten individuals have been invited to an exclusive gathering inside a luxurious private mansion belonging to The Circle.
+
+The official purpose of the gathering is to discuss the future of the organisation.
+
+The mansion is isolated from the outside world for the duration of the gathering.
+
+Every participant appears to be connected to The Circle.
+
+Nobody publicly knows the actual loyalty of the other participants.
+
+Among these ten individuals:
+
+- Six are genuine members of The Circle.
+- Two are secretly members of the Resistance.
+- Two are Independents.
+
+The Resistance wants to weaken and eventually bring down The Circle.
+
+The six genuine Circle members want to preserve their organisation and maintain control.
+
+The Independents have no assigned faction missions. They are free to negotiate, cooperate, manipulate situations, support either side or pursue their own interests.
+
+The gathering becomes a psychological contest of trust, suspicion, information and power.
+
+The central question:
+
+Who is genuinely loyal to The Circle, who is secretly working against it, and who is simply playing for themselves?
+
+---
+
+PART 3 — THE FACTIONS AND PLAYER DISTRIBUTION
+
+The starting match contains exactly 10 human players.
+
+Faction| Starting players
+The Circle| 6
+The Resistance| 2
+Independents| 2
+Total| 10
+
+The starting distribution must be maintained.
+
+Players must receive their roles randomly at the beginning of a match, subject to the required faction counts.
+
+The role assignment must remain secret.
+
+3.1 THE CIRCLE — SIX PLAYERS
+
+The Circle consists of six genuine members.
+
+Their objective is to protect the organisation, maintain influence, complete their organisation missions and prevent the Resistance from succeeding.
+
+Circle members:
+
+- Know that they are Circle members.
+- Do not automatically know the identities of Resistance members.
+- Do not automatically know the identities of Independents.
+- Must investigate suspicious behaviour through gameplay.
+- Can discuss suspicions with one another.
+- Can negotiate and form temporary alliances.
+- Can participate in Circle meetings and voting.
+
+The six Circle players should not automatically receive the same individual mission.
+
+Give them a combination of shared organisational objectives and individually assigned responsibilities.
+
+3.2 THE RESISTANCE — TWO PLAYERS
+
+The Resistance consists of two secret members.
+
+They are working against The Circle.
+
+Their objective is to weaken the organisation, collect information, complete Resistance missions and ultimately bring down its control.
+
+Knowledge rules:
+
+- Both Resistance members know each other's identities.
+- Both Resistance members know the identities of the two starting Independents.
+- They do not publicly reveal their identities.
+- They can communicate and coordinate privately through permitted game systems.
+- They can attempt to recruit Independents.
+- They must avoid being discovered by Circle members.
+
+The Resistance should have separate missions from The Circle.
+
+Their missions should actively conflict with the interests of The Circle.
+
+3.3 THE INDEPENDENTS — TWO PLAYERS
+
+Independents are the most unpredictable participants in the match.
+
+They do not belong to The Circle or the Resistance at the beginning.
+
+They have absolutely no assigned missions.
+
+Do not give Independents compulsory task lists.
+
+Do not force them to collect evidence, sabotage anything or complete a faction objective.
+
+Their freedom is a core mechanic.
+
+Knowledge rules:
+
+- Each Independent knows only their own identity.
+- An Independent does not know the identity of the other Independent.
+- An Independent does not know who the Resistance members are.
+- An Independent does not automatically know who the Circle members are.
+- They only know that they personally are Independent.
+
+They can:
+
+- Cooperate with The Circle.
+- Negotiate with the Resistance.
+- Accept recruitment.
+- Refuse recruitment.
+- Help one faction temporarily.
+- Change their position through negotiation.
+- Make private agreements.
+- Mislead other players.
+- Stay neutral.
+- Pursue personal interests.
+
+They must not receive automatic faction alignment.
+
+Their decisions must be genuinely free.
+
+Independent victory rule
+
+Use this initial default:
+
+An Independent wins individually if they survive until the match ends without joining another faction.
+
+They may still influence the outcome of the Circle-versus-Resistance conflict through their choices.
+
+If they accept Resistance recruitment and become a Resistance member, their victory is determined by the Resistance victory conditions.
+
+If additional faction conversion mechanics are introduced later, document them separately. Do not silently convert an Independent into a Circle member.
+
+---
+
+PART 4 — SECRET IDENTITY AND INFORMATION SYSTEM
+
+The information system is one of the most important parts of this game.
+
+It must be implemented accurately.
+
+4.1 Initial knowledge matrix
+
+Player| Knows own faction| Knows other Circle members| Knows Resistance identities| Knows Independent identities
+Circle| Yes| No automatic identity information beyond their own faction| No| No
+Resistance| Yes| No| Yes, both Resistance members| Yes, both Independents
+Independent A| Yes| No| No| No
+Independent B| Yes| No| No| No
+
+All players can see the public character appearances and public names.
+
+Nobody should see another player's secret faction badge.
+
+The game must never display secret role information on the ordinary player list.
+
+4.2 Secret information protection
+
+Implement server-authoritative role information.
+
+The server must decide what information each player is permitted to receive.
+
+Do not send the full secret role list to every client and merely hide it visually.
+
+Prevent secret identities from leaking through:
+
+- Network responses.
+- Browser developer tools.
+- Client-side game state.
+- Public player profiles.
+- Mission interfaces.
+- Ordinary player lists.
+- Unauthorised chat messages.
+- Spectator interfaces.
+
+The player should only receive information they are legitimately entitled to know.
+
+4.3 Identity discovery
+
+A player's faction should not be revealed automatically when they complete a mission, enter a room, get accused or participate in a meeting.
+
+Identity discovery should occur only through specific designed game events, such as:
+
+- A successful investigation.
+- A confession.
+- A negotiated disclosure.
+- A specific reveal event.
+- The final match result.
+
+---
+
+PART 5 — THE CHARACTER ROSTER
+
+Create ten distinctive 3D human characters.
+
+Every character must have a unique face, hairstyle, clothing, body proportions, walking animation, idle animation and personality.
+
+Avoid making all characters look like variations of the same generic avatar.
+
+Use a mature cinematic secret-society aesthetic.
+
+5.1 THE CIRCLE CHARACTERS
+
+CHARACTER 01 — VICTOR BLACK
+
+Role: Chairman of The Circle
+Faction: Circle
+Personality: Intelligent, composed, authoritative and extremely strategic.
+
+Appearance:
+
+- Middle-aged male.
+- Black tailored three-piece suit.
+- White formal shirt.
+- Dark tie.
+- Elegant watch.
+- Short dark hair.
+- Controlled facial expressions.
+- Distinguished appearance.
+
+Backstory:
+
+Victor Black is the public face of the organisation.
+
+He believes The Circle is necessary to maintain order and influence.
+
+He does not tolerate threats to the organisation.
+
+Character behaviour: Calm speech, confident posture and deliberate movements.
+
+CHARACTER 02 — ADRIAN COLE
+
+Role: Strategic Director
+Faction: Circle
+Personality: Analytical, observant and calculating.
+
+Appearance:
+
+- Male.
+- Dark grey formal suit.
+- Neatly styled hair.
+- Thin-framed glasses.
+- Professional appearance.
+
+Backstory:
+
+Adrian manages the organisation's long-term plans.
+
+He carefully observes the behaviour of other members.
+
+He is particularly interested in identifying people who behave inconsistently.
+
+CHARACTER 03 — ISABELLA REED
+
+Role: Operations Director
+Faction: Circle
+Personality: Intelligent, confident and persuasive.
+
+Appearance:
+
+- Female.
+- Elegant black formal outfit.
+- Shoulder-length dark hair.
+- Professional accessories.
+- Distinctive facial appearance.
+
+Backstory:
+
+Isabella manages important organisational operations.
+
+She has access to many internal spaces and understands how the mansion functions.
+
+CHARACTER 04 — MARCUS HALE
+
+Role: Financial Director
+Faction: Circle
+Personality: Practical, ambitious and cautious.
+
+Appearance:
+
+- Male.
+- Navy or charcoal business suit.
+- Clean hairstyle.
+- Formal shoes.
+- Luxury watch.
+
+Backstory:
+
+Marcus manages the financial interests of The Circle.
+
+He believes the organisation's power depends on controlling its financial network.
+
+CHARACTER 05 — DANIEL VALE
+
+Role: Intelligence Director
+Faction: Circle
+Personality: Quiet, observant and mysterious.
+
+Appearance:
+
+- Male.
+- Dark formal jacket.
+- Slightly longer hairstyle.
+- Minimal accessories.
+- Serious facial expression.
+
+Backstory:
+
+Daniel monitors information moving through the organisation.
+
+He rarely speaks unnecessarily and prefers to observe before making decisions.
+
+CHARACTER 06 — HELENA CROSS
+
+Role: Senior Council Member
+Faction: Circle
+Personality: Diplomatic, intelligent and influential.
+
+Appearance:
+
+- Female.
+- Elegant dark green or black formal clothing.
+- Distinctive hairstyle.
+- Refined accessories.
+- Confident posture.
+
+Backstory:
+
+Helena has been connected to the organisation for years.
+
+She understands its internal politics and knows how to influence important decisions.
+
+5.2 THE RESISTANCE CHARACTERS
+
+CHARACTER 07 — SOPHIA BENNETT
+
+Role: Resistance Member
+Faction: Resistance
+Personality: Brave, intelligent, patient and persuasive.
+
+Appearance:
+
+- Female.
+- Dark burgundy or black formal outfit.
+- Natural hairstyle.
+- Professional appearance.
+- Observant facial expressions.
+
+Backstory:
+
+Sophia discovered information suggesting that The Circle has been manipulating powerful institutions.
+
+She joined the Resistance to expose the organisation.
+
+She knows the identity of the second Resistance member.
+
+CHARACTER 08 — ETHAN WALKER
+
+Role: Resistance Member
+Faction: Resistance
+Personality: Strategic, determined and careful.
+
+Appearance:
+
+- Male.
+- Dark formal jacket.
+- Smart casual clothing.
+- Short hair.
+- Serious but natural expression.
+
+Backstory:
+
+Ethan has spent years investigating the organisation.
+
+He believes that exposing The Circle is more important than personal safety.
+
+He knows Sophia's identity and the identities of both starting Independents.
+
+5.3 THE INDEPENDENT CHARACTERS
+
+CHARACTER 09 — VICTORIA STONE
+
+Role: Independent
+Faction: Independent
+Personality: Independent-minded, unpredictable and persuasive.
+
+Appearance:
+
+- Female.
+- Modern luxury formal outfit.
+- Distinctive hairstyle.
+- Elegant but understated appearance.
+
+Backstory:
+
+Victoria was invited to the gathering because of her personal connections.
+
+She has her own interests and does not want to become a permanent servant of any organisation.
+
+She does not know who the other Independent is.
+
+CHARACTER 10 — RYAN MITCHELL
+
+Role: Independent
+Faction: Independent
+Personality: Opportunistic, intelligent and adaptable.
+
+Appearance:
+
+- Male.
+- Dark modern suit.
+- Smart casual styling.
+- Distinctive hairstyle.
+- Relaxed posture.
+
+Backstory:
+
+Ryan has connections across the business world.
+
+He entered the gathering with his own personal reasons.
+
+He is not committed to either side.
+
+He does not know Victoria's identity as an Independent.
+
+---
+
+PART 6 — THE MISSION SYSTEM
+
+The Circle and Resistance must have different mission systems.
+
+Missions must create conflict, competition and opportunities for suspicion.
+
+Do not give Independents any assigned missions.
+
+6.1 Circle missions
+
+Circle missions should focus on maintaining the organisation.
+
+Examples:
+
+Mission A — Secure the Documents
+
+Locate and secure confidential organisation documents.
+
+Mission B — Financial Continuity
+
+Complete a financial verification operation using information found in the mansion.
+
+Mission C — Protect the Archive
+
+Ensure that important organisational records remain secure.
+
+Mission D — Maintain Control
+
+Complete a sequence of organisation management activities.
+
+Mission E — Verify Internal Information
+
+Review suspicious organisational activity and investigate inconsistencies.
+
+Mission F — Secure the Council
+
+Ensure that essential council decisions are completed.
+
+These missions should be distributed among Circle players.
+
+Some missions may be individual.
+
+Some may be shared.
+
+Some may require cooperation between multiple Circle members.
+
+6.2 Resistance missions
+
+Resistance missions must be different from Circle missions.
+
+Their purpose is to weaken The Circle and make its control vulnerable.
+
+Mission A — Collect Evidence
+
+Find confidential information that can expose the organisation.
+
+Mission B — Investigate the Archive
+
+Discover information about the organisation's hidden activities.
+
+Mission C — Disrupt Operations
+
+Interrupt a selected organisational operation through an abstract in-game sabotage mechanic.
+
+Mission D — Establish Connections
+
+Attempt to recruit Independents through private negotiations.
+
+Mission E — Prepare the Exposure
+
+Complete the necessary information objectives for a final exposure operation.
+
+Mission F — Final Operation
+
+Complete the Resistance's final objective to expose or defeat The Circle.
+
+The Resistance should not have access to every mission immediately.
+
+Introduce mission progression so that completing earlier objectives unlocks later opportunities.
+
+6.3 Mission design principles
+
+- Missions must be understandable.
+- Missions must have clear progress indicators.
+- Missions must be visible only to authorised players.
+- Mission progress must be stored on the server.
+- Mission completion must be verified by the server.
+- Players should have meaningful opportunities to interfere with faction objectives.
+- Avoid repetitive fetch quests.
+- Create different types of interactions: searching, investigating, interacting, verifying, communicating and decision-making.
+
+---
+
+PART 7 — RECRUITMENT AND NEGOTIATION SYSTEM
+
+This is a major feature of Mafia Nights.
+
+The Resistance can attempt to recruit either Independent.
+
+Recruitment should happen through private negotiation.
+
+7.1 Recruitment process
+
+1. A Resistance member identifies an opportunity to approach an Independent.
+2. The Resistance member opens a private negotiation.
+3. The Independent receives a recruitment invitation.
+4. The Independent can accept or refuse.
+5. The decision is confidential unless a later event reveals it.
+
+7.2 If the Independent accepts
+
+- The Independent becomes a Resistance member.
+- Their role changes from Independent to Resistance.
+- They gain access to authorised Resistance communication.
+- They receive Resistance missions according to the current game stage.
+- They become part of the Resistance victory conditions.
+- The Circle is not automatically informed.
+
+The server must update their faction and permissions immediately.
+
+7.3 If the Independent refuses
+
+- The player remains Independent.
+- The refusal is not automatically announced publicly.
+- The Resistance may choose to secretly eliminate the refusing Independent through an abstract, game-controlled elimination action if that mechanic is available.
+- The Independent should not automatically be eliminated simply because they refuse.
+- Implement this as a strategic option with appropriate limits and server validation.
+
+Do not depict graphic violence.
+
+Use a cinematic, non-graphic elimination presentation.
+
+7.4 Private negotiations
+
+Negotiations should feel like real conversations.
+
+Allow players to make offers, promises, threats within the fictional game setting, alliances and agreements.
+
+Possible negotiation topics:
+
+- Joining the Resistance.
+- Protecting another player.
+- Sharing information.
+- Making a temporary alliance.
+- Offering a future advantage.
+- Asking for protection.
+- Exchanging information.
+- Making a secret deal.
+
+Do not automatically enforce every spoken promise.
+
+The game should allow players to lie and break agreements.
+
+---
+
+PART 8 — CAPTURE, BETRAYAL AND DEFECTION
+
+A major gameplay event occurs when a Resistance member is identified and captured by The Circle.
+
+Capture should create a special decision event.
+
+8.1 The captured Resistance member receives two choices
+
+OPTION 1 — REMAIN LOYAL
+
+The captured player refuses to betray the other Resistance member.
+
+They remain loyal to the Resistance.
+
+The Circle must decide what to do with the captured player.
+
+The player may face a Circle decision and possible elimination.
+
+OPTION 2 — BETRAY THE RESISTANCE
+
+The captured player offers to join The Circle permanently.
+
+In exchange, they reveal the identity of the other Resistance member.
+
+This creates a permanent defection proposal.
+
+The captured player must understand that giving information does not guarantee safety.
+
+8.2 Circle response
+
+The Circle can decide whether to accept the offer.
+
+Possible outcomes:
+
+Accept: The player becomes a defector and receives the appropriate Circle status.
+
+Reject: The Circle refuses the offer and decides the player's fate under the elimination rules.
+
+Conditional acceptance: The Circle temporarily accepts the player but does not guarantee permanent trust.
+
+The Circle may still decide to remove the player after obtaining information.
+
+8.3 Identity reveal
+
+If the captured player chooses to betray the Resistance, the other Resistance member's identity becomes known to the authorised Circle decision-makers.
+
+Do not automatically reveal this information to every player unless the specific meeting outcome makes it public.
+
+The identity-reveal event must be recorded by the server.
+
+---
+
+PART 9 — MEETINGS, SUSPICION AND ELIMINATION
+
+The game needs an organised meeting system.
+
+Meetings should be cinematic and socially meaningful.
+
+9.1 Circle meetings
+
+The Circle can hold meetings when suspicion arises or when an important organisational event requires a decision.
+
+During a meeting:
+
+- Players gather in the mansion's council room.
+- Participants can discuss suspicious behaviour.
+- Players can present information.
+- Players can make accusations.
+- Players can defend themselves.
+- Players can negotiate.
+- Eligible players can vote.
+
+9.2 Voting
+
+A meeting can initiate a vote to remove one suspected participant.
+
+The voting interface must display the eligible participants.
+
+Players select their vote.
+
+The server calculates the result.
+
+Use a configurable voting rule, with a default of a simple majority of eligible votes.
+
+If a tie occurs, no player is removed and the meeting ends.
+
+Do not automatically reveal the selected player's faction.
+
+9.3 Elimination
+
+Eliminated players cannot continue normal gameplay.
+
+Their character can receive a cinematic exit sequence.
+
+Use non-graphic presentation.
+
+Possible presentation:
+
+- The council room doors close.
+- The selected character is escorted out of the mansion.
+- The screen transitions to a dark cinematic sequence.
+- The player's status changes to eliminated.
+
+Do not use graphic injury or realistic violence.
+
+9.4 Elimination safeguards
+
+- The server decides who is eligible for elimination.
+- Prevent duplicate votes.
+- Prevent voting after the voting period.
+- Prevent eliminated players from voting.
+- Prevent disconnected players from submitting invalid actions.
+- Never allow a player to eliminate another player through an unauthorised client request.
+
+---
+
+PART 10 — VICTORY CONDITIONS
+
+The game must have clear faction victory conditions.
+
+10.1 Circle victory
+
+The Circle wins when:
+
+- The Resistance's ability to achieve its final objective has been stopped.
+- The Resistance has been neutralised according to the match rules.
+- The organisation's required objectives have been completed.
+
+The Circle should not win merely because a meeting has occurred.
+
+10.2 Resistance victory
+
+The Resistance wins when:
+
+- Its required mission progression has been completed.
+- Its final exposure or organisation-defeat objective succeeds.
+- The Circle can no longer prevent the final Resistance outcome under the match rules.
+
+Provide more than one strategic route where practical:
+
+1. Complete the evidence and exposure route.
+2. Complete the final operation route.
+
+10.3 Independent victory
+
+An Independent wins individually if they remain Independent and survive until the final match resolution.
+
+They do not need to complete missions.
+
+They do not have to support either faction.
+
+They can influence the result without becoming a faction member.
+
+If an Independent is recruited into the Resistance, their result is determined by the Resistance victory conditions.
+
+10.4 Defector outcome
+
+A Resistance member who defects to the Circle becomes subject to the Circle's final victory conditions.
+
+Their personal status should be shown separately in the final results.
+
+---
+
+PART 11 — THE 3D MANSION WORLD
+
+The mansion is the central playable environment.
+
+It must feel like a private, luxurious, mysterious estate belonging to a powerful secret organisation.
+
+The mansion must be fully navigable.
+
+Avoid creating a collection of disconnected rooms with no meaningful spatial relationship.
+
+11.1 Overall visual direction
+
+Visual keywords:
+
+- Cinematic.
+- Luxury.
+- Dark elegance.
+- Modern architecture.
+- Secret society.
+- Expensive interior design.
+- Warm lighting.
+- Realistic-stylized 3D.
+- Detailed materials.
+- Atmospheric shadows.
+
+Use a combination of dark wood, marble, glass, metal, warm lighting and elegant furniture.
+
+Do not make the environment excessively dark to the point that players cannot see.
+
+11.2 Main entrance
+
+The main entrance should include:
+
+- Large mansion doors.
+- Elegant entrance hall.
+- Marble flooring.
+- Decorative lighting.
+- Large staircase.
+- Artwork.
+- Security desk.
+- Reception area.
+
+This is the main starting location for players.
+
+11.3 Grand Hall
+
+The Grand Hall should be a central connecting space.
+
+Include:
+
+- Large chandelier.
+- Luxury seating.
+- Decorative architecture.
+- Multiple corridors.
+- Staircase connections.
+- Visible entrances to nearby rooms.
+
+11.4 Council Room
+
+This is one of the most important rooms.
+
+Include:
+
+- Large circular or oval conference table.
+- Ten character seating positions.
+- Executive chairs.
+- Large wall display.
+- Decorative lighting.
+- Dark polished flooring.
+- Large windows.
+- A dramatic chairman's seat.
+
+This room is used for major Circle meetings and important decisions.
+
+11.5 Library
+
+Include:
+
+- Tall bookshelves.
+- Reading tables.
+- Decorative lamps.
+- Secret documents.
+- Interactive archive objects.
+- Private corners.
+
+This room supports investigation and information-based missions.
+
+11.6 Financial Office
+
+Include:
+
+- Desks.
+- Computers.
+- Documents.
+- Filing cabinets.
+- Financial displays.
+- Office chairs.
+- Interactive mission objects.
+
+11.7 Chairman's Office
+
+Include:
+
+- Large executive desk.
+- Luxury chair.
+- Bookshelves.
+- Private safe.
+- Large windows.
+- Decorative artwork.
+- Private communication equipment.
+
+11.8 Operations Room
+
+Include:
+
+- Computer terminals.
+- Organisation dashboards.
+- Multiple workstations.
+- Mission interaction points.
+- Security display screens.
+
+11.9 Private Lounge
+
+Include:
+
+- Sofas.
+- Coffee tables.
+- Modern lighting.
+- Decorative furniture.
+- Space for private negotiations.
+
+11.10 Dining Hall
+
+Include:
+
+- Long luxury dining table.
+- Ten or more chairs.
+- Decorative ceiling lighting.
+- Food props.
+- Glassware.
+- Elegant interior design.
+
+11.11 Garden and outdoor area
+
+Include:
+
+- Landscaped garden.
+- Walking paths.
+- Decorative plants.
+- Outdoor seating.
+- Fountain.
+- Mansion exterior lighting.
+- Visible building entrances.
+
+11.12 Basement and restricted areas
+
+Include:
+
+- Restricted corridors.
+- Archive storage.
+- Technical rooms.
+- Locked doors.
+- Secret rooms.
+- Mission-related objects.
+
+Restricted areas must be accessible through designed game conditions rather than arbitrary clipping or glitches.
+
+11.13 Mansion navigation
+
+Create a connected layout.
+
+Players should be able to:
+
+- Walk.
+- Run.
+- Turn.
+- Enter rooms.
+- Exit rooms.
+- Use stairs.
+- Interact with objects.
+- Open authorised doors.
+- Explore the mansion.
+
+Do not create narrow, confusing corridors.
+
+Use clear landmarks and signage.
+
+The mansion must support ten simultaneous players without excessive collision problems.
+
+---
+
+PART 12 — 3D CHARACTER DESIGN
+
+Every player must have a fully rendered 3D avatar.
+
+Visual quality requirements
+
+- Distinct facial structures.
+- Distinct hairstyles.
+- Detailed clothing.
+- Natural body proportions.
+- Proper character rigging.
+- Smooth movement.
+- Natural idle animations.
+- Walking and running animations.
+- Turning animations.
+- Sitting animations.
+- Talking animations.
+- Interaction animations.
+- Appropriate facial expressions.
+
+Character animation states
+
+Implement:
+
+1. Idle.
+2. Walking.
+3. Running.
+4. Turning.
+5. Interacting.
+6. Sitting.
+7. Standing up.
+8. Talking.
+9. Reacting.
+10. Meeting participation.
+11. Elimination transition.
+
+Avoid stiff characters.
+
+Character movement should be smooth and responsive.
+
+Do not allow avatars to pass through walls, doors or other solid objects.
+
+Use suitable collision detection.
+
+---
+
+PART 13 — CAMERA AND MOVEMENT
+
+Use a third-person camera as the default.
+
+The camera should follow the player naturally.
+
+Requirements:
+
+- Smooth follow.
+- Adjustable camera distance.
+- Collision-aware camera positioning.
+- Stable character visibility.
+- No sudden camera jumps.
+- Smooth transitions between gameplay and cinematic events.
+
+Movement controls should be appropriate to the target platform.
+
+For desktop:
+
+- WASD movement.
+- Mouse camera control.
+- Interaction key.
+- Sprint key.
+- Context-sensitive action controls.
+
+For mobile:
+
+- Virtual movement joystick.
+- Camera movement control.
+- Clear interaction button.
+- Sprint control.
+- Responsive layout.
+
+For tablet devices:
+
+- Controls must scale correctly.
+- Do not place controls over important interface elements.
+- Ensure buttons are large enough to use comfortably.
+
+The game should support both desktop and mobile where technically possible.
+
+---
+
+PART 14 — PLAYER INTERACTION SYSTEM
+
+Players must be able to interact with the environment.
+
+Examples:
+
+- Open doors.
+- Read documents.
+- Inspect objects.
+- Access computers.
+- Enter authorised rooms.
+- Sit on furniture.
+- Participate in meetings.
+- Start private negotiations.
+- Interact with mission objects.
+
+Show a clear interaction indicator when the player is close enough to an interactive object.
+
+Do not make players guess which objects are interactive.
+
+Interaction must be validated by the server.
+
+---
+
+PART 15 — COMMUNICATION SYSTEM
+
+Communication is essential to the game.
+
+Create multiple communication contexts.
+
+15.1 Public chat
+
+A normal public chat for permitted match communication.
+
+15.2 Private chat
+
+Allow authorised private conversations.
+
+15.3 Resistance communication
+
+Resistance members can communicate privately.
+
+Only current Resistance members may access this channel.
+
+A newly recruited Independent receives access after the recruitment succeeds.
+
+15.4 Negotiation messages
+
+Players can initiate structured private negotiations.
+
+15.5 Meeting discussion
+
+During meetings, provide a dedicated discussion interface.
+
+15.6 Voice communication
+
+If voice chat is supported by the existing platform:
+
+- Support appropriate permissions.
+- Respect room membership.
+- Prevent unauthorised access to private faction channels.
+- Provide mute controls.
+- Handle disconnections safely.
+
+Do not make voice chat mandatory for completing the game.
+
+Do not expose faction-only communication to unauthorised players.
+
+---
+
+PART 16 — USER INTERFACE AND GAME SCREENS
+
+The game needs a professional interface.
+
+Avoid generic unfinished-looking menus.
+
+16.1 Main game entry
+
+Display:
+
+MAFIA NIGHTS
+
+THE CIRCLE
+
+Subtitle:
+
+"Trust is a currency. Loyalty is a choice."
+
+Buttons:
+
+- Play Now.
+- How to Play.
+- Character Information.
+- Settings.
+- Back to Orbit.
+
+16.2 Room creation
+
+Support private multiplayer rooms.
+
+Display:
+
+- Room name.
+- Unique room code.
+- Host information.
+- Player slots.
+- Current players.
+- Ready status.
+- Invite option.
+- Start button for the host.
+
+Do not start the game until the minimum of ten human players is present.
+
+16.3 Lobby
+
+Show all ten character avatars.
+
+Display:
+
+- Player name.
+- Character appearance.
+- Ready/not-ready status.
+- Room name.
+- Room code.
+- Host indicator.
+- Start status.
+
+Do not display faction identities in the lobby.
+
+16.4 Secret role reveal
+
+At the beginning of the match, show each player their own role privately.
+
+Use an animated card or cinematic reveal.
+
+Example:
+
+YOUR IDENTITY
+
+THE CIRCLE
+
+"Your responsibility is to protect the organisation."
+
+For Resistance:
+
+YOUR IDENTITY
+
+THE RESISTANCE
+
+"The organisation must fall."
+
+For Independent:
+
+YOUR IDENTITY
+
+INDEPENDENT
+
+"Your loyalty belongs to nobody."
+
+Show faction-specific instructions privately.
+
+Do not expose these screens to other players.
+
+16.5 Main gameplay HUD
+
+Include:
+
+- Player movement controls.
+- Interaction indicator.
+- Mission panel for authorised factions.
+- Player status.
+- Meeting indicator.
+- Communication access.
+- Match timer if enabled.
+- Settings.
+
+Independents must not see a faction mission panel.
+
+16.6 Meeting screen
+
+Display:
+
+- Participants.
+- Character avatars.
+- Discussion area.
+- Accusation option.
+- Voting interface.
+- Decision timer.
+- Meeting result.
+
+16.7 Recruitment screen
+
+Display:
+
+- Recruitment invitation.
+- Recruiter's identity, when authorised by the mechanic.
+- Brief offer.
+- Accept button.
+- Refuse button.
+
+The decision should be private.
+
+16.8 Capture and betrayal screen
+
+Display:
+
+YOU HAVE BEEN CAPTURED
+
+Choose your response:
+
+1. Remain loyal to the Resistance.
+2. Offer to defect to The Circle.
+
+Explain the consequences before the player confirms.
+
+16.9 Match-end screen
+
+Display:
+
+- Winning faction.
+- Individual result.
+- Player list.
+- Revealed roles.
+- Mission achievements.
+- Key match events.
+- Replay option.
+- Return to lobby option.
+
+The final role reveal should occur after the match ends.
+
+---
+
+PART 17 — CINEMATIC INTRODUCTION
+
+Create a cinematic opening sequence.
+
+Scene 1
+
+Show a nighttime aerial view of Blackwood.
+
+The camera moves through the city.
+
+Display the title:
+
+BLACKWOOD
+
+Scene 2
+
+Show the exterior of a large luxury mansion.
+
+Warm lights shine through the windows.
+
+A vehicle approaches the entrance.
+
+Scene 3
+
+Show the mansion's grand entrance.
+
+The camera moves through the main hall.
+
+Scene 4
+
+Show the ten characters arriving separately.
+
+Use different character entrance animations.
+
+Scene 5
+
+Show the Council Room.
+
+Ten chairs surround the table.
+
+Scene 6
+
+Show the Circle emblem.
+
+Display:
+
+MAFIA NIGHTS: THE CIRCLE
+
+Scene 7
+
+Display:
+
+"Ten people entered the mansion."
+
+"Six belong to the organisation."
+
+"Two want to destroy it."
+
+"Two belong to nobody."
+
+"Everyone has a reason to lie."
+
+Transition into gameplay.
+
+Keep the opening cinematic skippable after the first viewing.
+
+---
+
+PART 18 — AUDIO AND ATMOSPHERE
+
+Audio should reinforce tension without becoming distracting.
+
+Background music
+
+Create original background music with:
+
+- Suspenseful orchestral elements.
+- Subtle electronic atmosphere.
+- Dark cinematic tones.
+- Elegant mansion ambience.
+- Tension during meetings.
+- Stronger musical cues during major decisions.
+
+Environmental sound
+
+Include:
+
+- Footsteps.
+- Doors opening.
+- Door closing.
+- Room ambience.
+- Light environmental sounds.
+- Computer interactions.
+- Paper/document interactions.
+- Meeting room ambience.
+
+Event sound
+
+Create unique sound cues for:
+
+- Mission completion.
+- Recruitment invitation.
+- Recruitment acceptance.
+- Recruitment rejection.
+- Meeting start.
+- Voting start.
+- Voting result.
+- Capture event.
+- Betrayal.
+- Final victory.
+
+All audio should be original or appropriately licensed.
+
+Provide volume settings.
+
+---
+
+PART 19 — GAMEPLAY STRUCTURE
+
+The complete match should follow this general structure.
+
+PHASE 1 — LOBBY
+
+Ten players join a private room.
+
+The host starts the match when everyone is ready.
+
+PHASE 2 — ROLE ASSIGNMENT
+
+The server randomly assigns:
+
+- Six Circle.
+- Two Resistance.
+- Two Independents.
+
+Secret information is distributed according to the knowledge rules.
+
+PHASE 3 — INTRODUCTION
+
+Play the cinematic introduction.
+
+Players enter the mansion.
+
+PHASE 4 — FREE EXPLORATION
+
+Players explore the mansion.
+
+Circle and Resistance receive their respective missions.
+
+Independents have no missions.
+
+Players can communicate and negotiate.
+
+PHASE 5 — FACTION OPERATIONS
+
+Both factions work towards their different objectives.
+
+The Resistance can attempt recruitment.
+
+Players can investigate suspicious behaviour.
+
+PHASE 6 — MEETINGS
+
+Circle meetings can be initiated according to the meeting rules.
+
+Players discuss information and can vote.
+
+PHASE 7 — CAPTURE AND BETRAYAL
+
+If a Resistance member is identified and captured, the special loyalty or defection decision becomes available.
+
+PHASE 8 — ENDGAME
+
+The final objectives and remaining players determine the match outcome.
+
+PHASE 9 — RESULT
+
+Reveal the winning faction.
+
+Reveal the final identities.
+
+Show player achievements.
+
+Allow a replay or return to the lobby.
+
+---
+
+PART 20 — MULTIPLAYER ROOM SYSTEM
+
+The initial game should prioritise private rooms.
+
+Room requirements
+
+- Unique room code.
+- Room name.
+- Host.
+- Ten required players.
+- Player-ready system.
+- Room joining.
+- Room leaving.
+- Host controls.
+- Match start validation.
+
+Do not allow duplicate active player slots.
+
+Do not allow a player to join a match already in progress unless a specific spectator feature is implemented.
+
+Player disconnection
+
+If a player disconnects:
+
+- Preserve their current match state temporarily.
+- Allow reconnection.
+- Prevent duplicate sessions.
+- Do not automatically expose their identity.
+- Apply a documented disconnection policy if they do not return.
+
+The game should not create fake players to replace disconnected human players.
+
+---
+
+PART 21 — TECHNICAL ARCHITECTURE
+
+Build a proper online multiplayer architecture.
+
+The game must not rely on client-side trust for important gameplay events.
+
+Core components
+
+1. Authentication and player identity.
+2. Room creation and joining.
+3. Matchmaking/room membership.
+4. Server-authoritative role assignment.
+5. Multiplayer player movement synchronisation.
+6. Collision and interaction validation.
+7. Mission progression.
+8. Secret information management.
+9. Negotiation and recruitment.
+10. Meetings and voting.
+11. Elimination.
+12. Match resolution.
+13. Results and replay.
+14. Error handling and reconnection.
+
+Server-authoritative requirements
+
+The server must control:
+
+- Secret roles.
+- Role permissions.
+- Recruitment.
+- Mission completion.
+- Captures.
+- Defections.
+- Voting.
+- Eliminations.
+- Victory conditions.
+
+Do not trust a client simply because it reports that an action succeeded.
+
+Persistent data
+
+Store only the information needed for:
+
+- Player accounts.
+- Room information.
+- Match history, if enabled.
+- Player settings.
+- Relevant game statistics.
+
+Do not store secret information in publicly readable player profiles.
+
+Security
+
+Implement:
+
+- Server-side permission checks.
+- Input validation.
+- Rate limiting.
+- Session validation.
+- Room access validation.
+- Anti-cheat checks.
+- Safe reconnection.
+- Private faction channel access controls.
+
+---
+
+PART 22 — VISUAL ASSET GENERATION PROMPTS
+
+Use these prompts as the creative direction for 3D asset generation.
+
+22.1 Main mansion image
+
+Create a highly detailed cinematic 3D environment concept of an enormous luxury secret-society mansion at night.
+
+The mansion should have modern European-inspired architecture, a dramatic entrance, large glass windows, dark stone surfaces, warm golden interior lighting, landscaped gardens and a mysterious atmosphere.
+
+The environment should look expensive, believable and suitable for a premium multiplayer mystery game.
+
+Use realistic-stylized 3D rendering, detailed architectural materials, cinematic lighting, depth, shadows and professional game-environment art direction.
+
+No text, no watermark, no logos.
+
+22.2 Grand Hall image
+
+Create a detailed 3D interior concept of a luxurious mansion grand hall.
+
+Include marble floors, an impressive chandelier, dark wood, elegant furniture, a large staircase, warm lighting and multiple connecting corridors.
+
+Use a cinematic third-person game perspective.
+
+22.3 Council Room image
+
+Create a dramatic luxury secret-organisation council room.
+
+Include a large circular conference table with ten seats, an impressive chairman's chair, dark polished wood, marble flooring, warm golden lights and large windows.
+
+The design should communicate authority, secrecy and influence.
+
+22.4 Character group image
+
+Create a premium 3D character lineup containing ten distinctive adult fictional characters.
+
+Six members should have a sophisticated organisation aesthetic, two should have a discreet investigative aesthetic and two should have independent modern luxury styling.
+
+All ten characters must have visibly different faces, hairstyles, clothing and silhouettes.
+
+Display them as a professional game character concept lineup.
+
+Do not display their faction names or secret identities.
+
+22.5 Character portrait images
+
+Generate each character separately using their descriptions in Part 5.
+
+Maintain consistent character appearance across:
+
+- Character portrait.
+- Lobby model.
+- Gameplay avatar.
+- Meeting screen.
+- Final results screen.
+
+22.6 Game logo
+
+Create a premium logo for:
+
+MAFIA NIGHTS
+
+Subtitle:
+
+THE CIRCLE
+
+Use elegant typography, a mysterious circular emblem and a dark luxury visual identity.
+
+Avoid cartoonish styling.
+
+---
+
+PART 23 — UI VISUAL DESIGN SYSTEM
+
+Create a consistent visual identity.
+
+Colour palette
+
+Primary:
+
+- Charcoal black.
+- Deep graphite.
+- Warm gold.
+- Muted bronze.
+- Ivory white.
+
+Supporting:
+
+- Burgundy.
+- Dark emerald.
+- Muted grey.
+
+Do not use excessive neon colours.
+
+Typography
+
+Use a sophisticated display font for headings.
+
+Use a readable modern sans-serif for interface text.
+
+Ensure readability on small screens.
+
+Interface design
+
+Use:
+
+- Clean panels.
+- Subtle borders.
+- Elegant icons.
+- Clear status indicators.
+- Smooth transitions.
+- Consistent spacing.
+- Appropriate visual hierarchy.
+
+Do not overload the HUD.
+
+The game should look like a premium social deduction title rather than a basic web game.
+
+---
+
+PART 24 — PERFORMANCE AND QUALITY
+
+The game must run smoothly.
+
+Performance requirements
+
+- Optimised 3D models.
+- Optimised textures.
+- Efficient lighting.
+- Appropriate level of detail.
+- Efficient network updates.
+- Smooth interpolation of remote player movement.
+- Responsive controls.
+- Proper loading screens.
+- Asset caching where appropriate.
+
+Avoid unnecessary high-polygon assets.
+
+Ensure the game can run on supported mobile devices as well as desktop browsers.
+
+Loading experience
+
+Create:
+
+1. Initial loading screen.
+2. Asset-loading progress.
+3. Lobby loading.
+4. Match initialisation.
+5. Reconnection loading.
+
+Never leave the user on an endless loading screen without an error or recovery option.
+
+---
+
+PART 25 — ACCESSIBILITY AND PLAYER EXPERIENCE
+
+Include:
+
+- Adjustable audio volume.
+- Control sensitivity settings.
+- Clear instructions.
+- Readable text.
+- Mobile-friendly controls.
+- Appropriate contrast.
+- Optional subtitles for cinematic dialogue.
+- Clear confirmation before major decisions.
+
+Players should understand the rules without needing to read a long manual.
+
+Provide a tutorial that explains the game through short steps.
+
+Do not reveal other players' secret identities during the tutorial.
+
+---
+
+PART 26 — IMPORTANT RULES THAT MUST NEVER CHANGE
+
+These are the foundational rules of Mafia Nights.
+
+1. The starting match has ten human players.
+2. Six players are Circle members.
+3. Two players are Resistance members.
+4. Two players are Independents.
+5. Resistance members know each other's identities.
+6. Resistance members know the identities of both starting Independents.
+7. Independents do not know each other's identities.
+8. Independents do not know Resistance identities.
+9. Circle members do not automatically know the identities of the other factions.
+10. Circle and Resistance have different mission systems.
+11. Independents have no assigned missions.
+12. Independents can negotiate and choose their own actions.
+13. Resistance can attempt to recruit Independents.
+14. An accepting Independent joins the Resistance.
+15. A refusing Independent remains Independent.
+16. A captured Resistance member can remain loyal or offer to defect.
+17. Defection involves revealing the other Resistance member's identity.
+18. The Circle is not required to trust a defector.
+19. The Circle can hold meetings and vote.
+20. Elimination is an abstract game mechanic and must not use graphic presentation.
+21. Secret roles must remain protected by the server.
+22. The mansion must be a navigable 3D environment.
+23. The game must be a real multiplayer experience.
+24. The existing Orbit application must not be damaged during integration.
+
+---
+
+PART 27 — DEVELOPMENT ORDER
+
+Do not attempt to build every system simultaneously.
+
+Build and test in stages.
+
+Stage 1 — Foundation
+
+- Establish the game project.
+- Set up the game scene.
+- Create the basic 3D environment.
+- Implement the player controller.
+- Implement the camera.
+- Test movement and collisions.
+
+Stage 2 — Mansion
+
+- Create the main mansion.
+- Add all important rooms.
+- Add doors and interactions.
+- Add lighting and environment assets.
+- Test navigation.
+
+Stage 3 — Characters
+
+- Create all ten character models.
+- Add animation rigs.
+- Add character selection and assignment.
+- Test movement and animations.
+
+Stage 4 — Multiplayer
+
+- Create private rooms.
+- Implement player joining.
+- Synchronise player movement.
+- Implement lobby and readiness.
+- Test ten-player sessions.
+
+Stage 5 — Secret roles
+
+- Implement server-authoritative role assignment.
+- Implement knowledge permissions.
+- Test all identity combinations.
+- Verify that no secret information leaks.
+
+Stage 6 — Missions
+
+- Implement Circle missions.
+- Implement Resistance missions.
+- Keep Independents mission-free.
+- Implement progress and validation.
+
+Stage 7 — Social mechanics
+
+- Implement private communication.
+- Implement negotiations.
+- Implement recruitment.
+- Implement capture and defection.
+
+Stage 8 — Meetings
+
+- Implement meeting initiation.
+- Implement discussion.
+- Implement voting.
+- Implement elimination.
+- Test voting edge cases.
+
+Stage 9 — Match resolution
+
+- Implement faction victory.
+- Implement Independent individual victory.
+- Implement final role reveal.
+- Implement results and replay.
+
+Stage 10 — Polish
+
+- Improve graphics.
+- Add sound.
+- Add cinematics.
+- Improve UI.
+- Optimise performance.
+- Test desktop and mobile.
+- Test multiplayer reliability.
+
+---
+
+PART 28 — TESTING REQUIREMENTS
+
+Before calling the game complete, run the following tests.
+
+Role assignment tests
+
+- Exactly six Circle players.
+- Exactly two Resistance players.
+- Exactly two Independents.
+- No duplicate roles.
+- No public role leakage.
+
+Identity tests
+
+- Resistance knows the other Resistance member.
+- Resistance knows both starting Independents.
+- Independents do not know each other.
+- Independents do not know Resistance identities.
+- Circle does not automatically know opposing identities.
+
+Mission tests
+
+- Circle missions are different from Resistance missions.
+- Independents receive no missions.
+- Mission completion is server-validated.
+- Mission progress is not publicly exposed.
+
+Recruitment tests
+
+- Resistance can invite an Independent.
+- Acceptance changes the Independent's faction.
+- Refusal leaves the player Independent.
+- Refusal is not automatically publicly announced.
+- Invalid recruitment requests are rejected.
+
+Capture and defection tests
+
+- A captured Resistance member can choose loyalty or defection.
+- Defection reveals the second Resistance identity only to authorised recipients.
+- Circle can accept or reject.
+- The defector is not automatically guaranteed safety.
+
+Meeting tests
+
+- Voting works correctly.
+- Players cannot vote twice.
+- Eliminated players cannot vote.
+- Tie handling works.
+- Voting cannot be manipulated through client requests.
+
+Multiplayer tests
+
+- Ten players can join a private room.
+- Players see the correct positions of other players.
+- Reconnection works.
+- Duplicate sessions are prevented.
+- Match results remain consistent.
+
+---
+
+PART 29 — FINAL PRODUCT EXPECTATION
+
+The finished game must feel like a complete, premium multiplayer mystery experience.
+
+Players should feel that:
+
+- Every conversation matters.
+- Every alliance has consequences.
+- Every player might be hiding something.
+- Every mission creates strategic opportunities.
+- Every negotiation can change the match.
+- Every Independent can influence the outcome.
+- Every betrayal can transform the balance of power.
+
+The game should create memorable player-driven stories.
+
+One match might end with The Circle maintaining control.
+
+Another might end with the Resistance exposing the organisation.
+
+Another might end with an Independent surviving without ever choosing a side.
+
+The experience must be different every time.
+
+Final creative direction
+
+MAFIA NIGHTS: THE CIRCLE
+
+"Ten people. One mansion. Three different interests. Nobody knows the whole truth."
+
+Build the experience around secrecy, strategy, negotiation, loyalty and betrayal.
+
+Do not turn it into a generic task-completion game.
+
+Do not turn it into a simple elimination game.
+
+The mansion, characters, faction systems and player decisions must work together to create a unique identity.
+
+FINAL INSTRUCTION TO THE AI AGENT
+
+First, analyse this complete specification.
+
+Then present a technical implementation plan showing:
+
+1. Proposed technology stack.
+2. Project structure.
+3. 3D rendering approach.
+4. Multiplayer networking architecture.
+5. Server-side game-state architecture.
+6. Data models.
+7. Development milestones.
+8. Any assumptions or unresolved game-rule decisions.
+
+After the plan, begin implementation stage by stage.
+
+Do not claim that a feature is complete until it has actually been implemented and tested.
+
+If working inside an existing Orbit project, inspect the existing codebase first, identify the current architecture and integrate Mafia Nights as a separate game module without deleting, replacing or damaging existing Orbit functionality.
+
+The objective is to deliver a playable, secure, visually polished, genuinely multiplayer 3D game — not just a concept demonstration.

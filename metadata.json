@@ -1,0 +1,6 @@
+{
+  "name": "Mafia Nights: The Circle",
+  "description": "A 3D online multiplayer social deduction, mystery, strategy, and psychological negotiation game set inside a luxury secret-society mansion for 10 players.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
